@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Manager</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+  font-family: system-ui, sans-serif;
+  background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c') no-repeat center center/cover;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+  .page { max-width: 700px; margin: 0 auto; }
+
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 1.5rem; color: #111; }
+
+  .table-card {
+    background: #fff;
+    border: 1px solid #e2e4e9;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .table-card h2 {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e2e4e9;
+    color: #111;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+  thead { background: #f9fafb; }
+
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 1px solid #e2e4e9;
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #111;
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafafa; }
+
+  .col-name   { width: auto; }
+  .col-price  { width: 110px; }
+  .col-action { width: 160px; }
+
+  .price-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .action-btns { display: flex; gap: 6px; }
+
+  .btn-sm {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-sm:hover { opacity: 0.82; }
+  .btn-edit { background: #fef3c7; color: #92400e; }
+  .btn-del  { background: #fee2e2; color: #991b1b; }
+
+  .section {
+    background: #ffffff;
+    border: 1px solid #e2e4e9;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+
+  .section-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+
+  .icon-add    { background: #dbeafe; color: #1d4ed8; }
+  .icon-update { background: #fef3c7; color: #92400e; }
+  .icon-delete { background: #fee2e2; color: #991b1b; }
+
+  .section-title { font-size: 15px; font-weight: 600; color: #111; }
+
+  .field-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+
+  .field-row label { font-size: 12px; font-weight: 500; color: #555; }
+
+  .field-row input {
+    padding: 9px 11px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    color: #111;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .field-row input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    background: #fff;
+  }
+
+  .btn {
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn:hover  { opacity: 0.88; }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-blue  { background: #1d4ed8; color: #fff; }
+  .btn-amber { background: #92400e; color: #fff; }
+  .btn-red   { background: #991b1b; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>Product Manager</h1>
+
+  <!-- Product Table -->
+  <div class="table-card">
+    <h2>All products</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-name">Name</th>
+          <th class="col-price">Price</th>
+          <th class="col-action">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{PRODUCT_ROWS}}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-add">+</div>
+      <span class="section-title">Add a product</span>
+    </div>
+    <form action="/add" method="POST">
+      <div class="field-row">
+        <label for="add-name">Product name</label>
+        <input type="text" id="add-name" name="name" placeholder="e.g. Wireless Headphones">
+      </div>
+      <div class="field-row">
+        <label for="add-price">Price</label>
+        <input type="text" id="add-price" name="price" placeholder="e.g. 29.99">
+      </div>
+      <button type="submit" class="btn btn-blue">Add product</button>
+    </form>
+  </div>
+
+  <!-- Update -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-update">&#9998;</div>
+      <span class="section-title">Update a product</span>
+    </div>
+    <form action="/update" method="POST">
+      <input type="hidden" id="upd-id" name="id">
+      <div class="field-row">
+        <label for="upd-name">New name</label>
+        <input type="text" id="upd-name" name="name" placeholder="e.g. Wireless Headphones Pro">
+      </div>
+      <div class="field-row">
+        <label for="upd-price">New price</label>
+        <input type="text" id="upd-price" name="price" placeholder="e.g. 39.99">
+      </div>
+      <button type="submit" class="btn btn-amber">Update product</button>
+    </form>
+  </div>
+
+  <!-- Delete -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-delete">🗑</div>
+      <span class="section-title">Delete a product</span>
+    </div>
+    <form action="/delete" method="POST">
+      <input type="hidden" id="del-id" name="id">
+      <button type="submit" class="btn btn-red">Delete product</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function fillUpdate(id, name, price) {
+    document.getElementById('upd-id').value = id;
+    document.getElementById('upd-name').value = name;
+    document.getElementById('upd-price').value = price;
+    document.getElementById('upd-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function fillDelete(id) {
+    document.getElementById('del-id').value = id;
+    document.getElementById('del-id').closest('form').submit();
+  }
+</script>
+
+</body>
+</html>
