@@ -4,7 +4,7 @@
   "description": "",
   "main": "crud1.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    
     "start": "node crud1.js"
   },
   "keywords": [],
