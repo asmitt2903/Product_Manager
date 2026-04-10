@@ -1,18 +1,16 @@
 {
-  "name": "nothing",
+  "name": "product-manager",
   "version": "1.0.0",
-  "description": "",
+  "description": "Node Express MongoDB CRUD app",
   "main": "crud1.js",
   "scripts": {
-    
     "start": "node crud1.js"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Asmit",
   "license": "ISC",
-  "type": "module",
   "dependencies": {
-    "express": "^5.2.1",
-    "mongoose": "^9.4.1"
+    "express": "^4.18.2",
+    "mongoose": "^8.0.0",
+    "dotenv": "^16.0.0"
   }
 }
