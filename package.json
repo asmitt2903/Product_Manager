@@ -4,7 +4,7 @@
   "description": "Node Express MongoDB CRUD app",
   "main": "crud1.js",
   "scripts": {
-    "start": "node crud1.js"
+    "start": "node crud1.js",
   },
   "author": "Asmit",
   "license": "ISC",
